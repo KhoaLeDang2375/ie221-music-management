@@ -36,6 +36,7 @@
 ├── docs/                            # Tài liệu Phân tích yêu cầu & Thiết kế hệ thống
 ├── tests/                           # Bộ kiểm thử tự động pytest (tách theo Người A / Người B)
 ├── compose.yaml                     # Cấu hình Docker Compose cho PostgreSQL 16
+├── requirements.txt                 # Danh sách thư viện Python của dự án
 ├── .env.example                     # Mẫu cấu hình biến môi trường
 ├── README.md                        # Tài liệu hướng dẫn chung (file này)
 └── README_GIT_WORKFLOW.md           # Quy tắc chia việc, code và merge Git tránh conflict
@@ -53,6 +54,8 @@ Sao chép từ file mẫu `.env.example`:
 Copy-Item .env.example .env
 ```
 *(Hoặc trên macOS/Linux: `cp .env.example .env`)*
+
+> **Lưu ý cấu hình Chatbot AI:** Các thông số Database và JWT trong `.env.example` đã chạy được ngay ở local. Nếu muốn gọi thử trực tiếp API tạo playlist bằng AI (`POST /api/v1/playlists/generate-ai`) tới Groq Cloud, hãy điền khóa API của bạn vào biến `GROQ_API_KEY=` trong tệp `.env` (39 API còn lại và bộ `pytest` không bắt buộc biến này).
 
 ### Bước 2: Khởi chạy container PostgreSQL 16
 Đảm bảo Docker Desktop đang bật, sau đó chạy lệnh:
@@ -87,21 +90,60 @@ docker exec music_management_db psql -U postgres -d music_db -c "\dt"
 
 ---
 
-## 4. Kết Nối Database Bằng DBeaver
+## 4. Cài Đặt & Khởi Chạy Backend FastAPI Server
 
-Mở **DBeaver** $\rightarrow$ **New Database Connection** $\rightarrow$ Chọn **PostgreSQL** và nhập thông số:
+> **Yêu cầu môi trường:** Python `3.11+` và Docker Desktop đang chạy container `music_management_db` ở Mục 3.
 
-| Thông số | Giá trị mặc định (trong `.env`) |
-| :--- | :--- |
-| **Host** | `localhost` |
-| **Port** | `5432` |
-| **Database** | `music_db` |
-| **Username** | `postgres` |
-| **Password** | `postgres123` |
+### Bước 1: Tạo môi trường ảo (`.venv`) và cài đặt thư viện
+
+Trên **Windows PowerShell**:
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+*(Trên **macOS / Linux**:)*
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### Bước 2: Khởi chạy máy chủ API với Uvicorn
+
+```powershell
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Sau khi máy chủ khởi động thành công, truy cập các đường dẫn sau trên trình duyệt:
+* **Kiểm tra trạng thái máy chủ:** `http://localhost:8000/health`
+* **Tài liệu tương tác Swagger UI (40 endpoints):** `http://localhost:8000/docs`
+* **Tài liệu ReDoc:** `http://localhost:8000/redoc`
 
 ---
 
-## 5. Danh Sách Tài Khoản Mẫu (Rule-based Users)
+## 5. Hướng Dẫn Kiểm Thử Hệ Thống (`pytest`, Swagger UI & Postman)
+
+### 5.1. Chạy bộ kiểm thử tự động (`pytest` — 38 ca kiểm thử)
+Đảm bảo container PostgreSQL 16 (`music_management_db`) đang hoạt động, kích hoạt `.venv` và chạy:
+
+```powershell
+# Cài bổ sung pytest nếu tạo môi trường ảo mới lần đầu
+pip install pytest
+
+# Chạy toàn bộ 38 ca kiểm thử trên 7 nhóm chức năng
+pytest -v
+```
+*Ghi chú:* Toàn bộ ca kiểm thử chạy trực tiếp trên PostgreSQL 16 bên trong `transaction` độc lập và tự động `rollback` sau mỗi bài test (không làm thay đổi dữ liệu mẫu ban đầu). Nhóm `test_chatbot.py` dùng `GroqClient` giả lập nên chạy ổn định không cần mạng ngoài hay `GROQ_API_KEY`.
+
+### 5.2. Kiểm thử thủ công qua Swagger UI & Postman
+* **Trên Swagger UI (`http://localhost:8000/docs`):** Bấm nút **Authorize** ở góc phải phía trên, nhập `username` (`admin` hoặc `testuser`) và `password` (`admin@123` hoặc `testuser@123`) để gắn sẵn JWT Bearer Token cho các API yêu cầu đăng nhập.
+* **Trên Postman:** Gửi `POST http://localhost:8000/api/v1/auth/login` với phần `Body` dạng `x-www-form-urlencoded` gồm hai khóa `username` và `password` để nhận `access_token`, sau đó dán token vào mục `Authorization -> Bearer Token` cho các request tiếp theo.
+
+---
+
+## 6. Danh Sách Tài Khoản Mẫu (Rule-based Users)
 
 Tất cả tài khoản trong bảng `app_user` đều có mật khẩu được tạo theo quy tắc chung:
 $$\texttt{<username>@123}$$
@@ -114,3 +156,17 @@ $$\texttt{<username>@123}$$
 | `11` | `luisg` | `luisg@123` | `user` | `true` | Người dùng thường (từ Chinook Customer #1) |
 | `68` | `manoj.pareek` | `manoj.pareek@123` | `user` | **`false`** | Kiểm thử tài khoản bị khóa (`BR-06`, `UC-02`) |
 | `69` | `puja_srivastava` | `puja_srivastava@123` | `user` | **`false`** | Kiểm thử tài khoản bị khóa (`BR-06`, `UC-02`) |
+
+---
+
+## 7. Kết Nối Database Bằng DBeaver
+
+Mở **DBeaver** $\rightarrow$ **New Database Connection** $\rightarrow$ Chọn **PostgreSQL** và nhập thông số:
+
+| Thông số | Giá trị mặc định (trong `.env`) |
+| :--- | :--- |
+| **Host** | `localhost` |
+| **Port** | `5432` |
+| **Database** | `music_db` |
+| **Username** | `postgres` |
+| **Password** | `postgres123` |

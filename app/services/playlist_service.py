@@ -30,7 +30,7 @@ class PlaylistService(BaseService):
     ) -> Playlist:
         """Hàm nhận vào dữ liệu người dùng và playlist để kiểm tra quyền"""
         playlist = self.db.get(Playlist, playlist_id)
-        if playlist_id is None:
+        if playlist is None:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Không tìm thấy playlist",

@@ -40,3 +40,10 @@ pgdata/
 *.sqlite
 *.sqlite3
 *.db
+
+# Report drafts & Word/PDF deliverables
+docs/BAO_CAO_NOI_DUNG.md
+docs/KE_HOACH_VIET_BAO_CAO.md
+Template_IE221_New.docx
+Nhom04_Bao_cao.docx
+Nhom04_Bao_cao.pdf
