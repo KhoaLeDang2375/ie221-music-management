@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
     # 4. Chat bot key
     GROQ_API_KEY: str = "" 
-    GROQ_MODEL: str = "llama-3.3-70b-versatile"
+    GROQ_MODEL: str = "openai/gpt-oss-20b"
     # Cấu hình nạp từ .env
     model_config = SettingsConfigDict(
         env_file=".env",

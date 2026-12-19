@@ -8,7 +8,7 @@ Tài liệu rút gọn phục vụ buổi trình diễn sản phẩm (~8 phút) 
    ```powershell
    docker compose up -d
    .\.venv\Scripts\Activate.ps1
-   uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+   uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
    ```
 2. Kiểm tra `http://localhost:8000/health` trả về `ok`, mở sẵn `http://localhost:8000/docs` (Swagger UI) và bảo đảm tệp `.env` có `GROQ_API_KEY` hợp lệ cùng kết nối mạng.
 3. Chuyển Postman, trình duyệt và cửa sổ code sang **chế độ sáng (Light mode)**.

@@ -114,7 +114,7 @@ pip install -r requirements.txt
 ### Bước 2: Khởi chạy máy chủ API với Uvicorn
 
 ```powershell
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 Sau khi máy chủ khởi động thành công, truy cập các đường dẫn sau trên trình duyệt:
