@@ -8,6 +8,7 @@
 
 * 📄 **Phân tích yêu cầu:** [`docs/Tai_lieu_phan_tich_yeu_cau.md`](docs/Tai_lieu_phan_tich_yeu_cau.md)
 * 📐 **Thiết kế hệ thống (Kiến trúc + Sơ đồ lớp OOP + Đặc tả API):** [`docs/Tai_lieu_thiet_ke_he_thong.md`](docs/Tai_lieu_thiet_ke_he_thong.md)
+* 🧪 **Hướng dẫn Demo kịch bản trên Postman & Swagger UI:** [`docs/README_DEMO.md`](docs/README_DEMO.md)
 * 🗄️ **Sơ đồ ERD Database (PDF):** [`database_diagram_music.pdf`](database_diagram_music.pdf)
 * 🤝 **Quy tắc làm việc nhóm, chia file & Merge GitHub (Người A & Người B):** [`README_GIT_WORKFLOW.md`](README_GIT_WORKFLOW.md)
 
@@ -140,6 +141,7 @@ pytest -v
 ### 5.2. Kiểm thử thủ công qua Swagger UI & Postman
 * **Trên Swagger UI (`http://localhost:8000/docs`):** Bấm nút **Authorize** ở góc phải phía trên, nhập `username` (`admin` hoặc `testuser`) và `password` (`admin@123` hoặc `testuser@123`) để gắn sẵn JWT Bearer Token cho các API yêu cầu đăng nhập.
 * **Trên Postman:** Gửi `POST http://localhost:8000/api/v1/auth/login` với phần `Body` dạng `x-www-form-urlencoded` gồm hai khóa `username` và `password` để nhận `access_token`, sau đó dán token vào mục `Authorization -> Bearer Token` cho các request tiếp theo.
+* **Kịch bản demo chi tiết (4 kịch bản, ~8 phút):** xem tại [`docs/README_DEMO.md`](docs/README_DEMO.md).
 
 ---
 
