@@ -1,5 +1,4 @@
 """[NGƯỜI A] Lớp PlaylistService xử lý nghiệp vụ UC-06..UC-11, UC-17."""
-from pydantic import HttpUrl
 from typing import Optional
 
 from fastapi import HTTPException, status

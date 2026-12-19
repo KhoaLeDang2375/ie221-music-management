@@ -47,3 +47,8 @@ docs/KE_HOACH_VIET_BAO_CAO.md
 Template_IE221_New.docx
 Nhom04_Bao_cao.docx
 Nhom04_Bao_cao.pdf
+~$*
+~WRL*.tmp
+
+# Internal AI tooling
+.agents/
