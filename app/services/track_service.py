@@ -20,6 +20,7 @@ _VN_ACCENTED = (
     "ùúủũụưừứửữựÙÚỦŨỤƯỪỨỬỮỰ"
     "ỳýỷỹỵỲÝỶỸỴ"
     "đĐ"
+    "çÇñÑüÜäÄöÖåÅëËïÏîÎûÛ"
 )
 _VN_ASCII = (
     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
@@ -29,6 +30,7 @@ _VN_ASCII = (
     "uuuuuuuuuuuuuuuuuuuuuu"
     "yyyyyyyyyy"
     "dd"
+    "ccnnuuaaooaaeeiiiiuu"
 )
 assert len(_VN_ACCENTED) == len(_VN_ASCII)
 

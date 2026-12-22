@@ -1,9 +1,9 @@
 """[NGƯỜI B] Lớp CatalogService xử lý nghiệp vụ Nghệ sĩ, Album, Thể loại, Định dạng (UC-04, UC-15)."""
 
-from typing import Any, Optional
+from typing import Optional
 
 from fastapi import HTTPException, status
-from sqlalchemy import ColumnElement, func, select
+from sqlalchemy import func, select
 from sqlalchemy.orm import joinedload, selectinload
 
 from app.models.catalog import Album, Artist, Genre, MediaType, Track
@@ -24,25 +24,7 @@ from app.schemas.catalog import (
 )
 from app.schemas.common import PaginatedResponse
 from app.services.base import BaseService
-
-
-def _contains_filter(column: Any, query_text: str) -> ColumnElement[bool]:
-    """Tạo điều kiện SQL ILIKE an toàn (không phân biệt hoa/thường).
-
-    Args:
-        column: Cột SQLAlchemy cần tìm kiếm.
-        query_text: Từ khóa con do người dùng nhập vào.
-
-    Returns:
-        Biểu thức điều kiện SQLAlchemy kiểm tra cột có chứa từ khóa.
-    """
-    escaped = (
-        query_text.strip()
-        .replace("\\", "\\\\")
-        .replace("%", "\\%")
-        .replace("_", "\\_")
-    )
-    return column.ilike(f"%{escaped}%", escape="\\")
+from app.services.track_service import build_vi_contains_filter
 
 
 class CatalogService(BaseService):
@@ -71,7 +53,7 @@ class CatalogService(BaseService):
         query = select(Artist)
         count_query = select(func.count()).select_from(Artist)
         if q is not None and q.strip():
-            cond = _contains_filter(Artist.name, q)
+            cond = build_vi_contains_filter(Artist.name, q)
             query = query.where(cond)
             count_query = count_query.where(cond)
 
@@ -219,7 +201,7 @@ class CatalogService(BaseService):
             query = query.where(Album.artist_id == artist_id)
             count_query = count_query.where(Album.artist_id == artist_id)
         if q is not None and q.strip():
-            cond = _contains_filter(Album.title, q)
+            cond = build_vi_contains_filter(Album.title, q)
             query = query.where(cond)
             count_query = count_query.where(cond)
 
@@ -386,7 +368,7 @@ class CatalogService(BaseService):
         query = select(Genre)
         count_query = select(func.count()).select_from(Genre)
         if q is not None and q.strip():
-            cond = _contains_filter(Genre.name, q)
+            cond = build_vi_contains_filter(Genre.name, q)
             query = query.where(cond)
             count_query = count_query.where(cond)
 
